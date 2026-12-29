@@ -1,0 +1,260 @@
+[gd_scene format=3 uid="uid://bs4f37tjni8ya"]
+
+[ext_resource type="Script" uid="uid://csvh8nt3gdwak" path="res://Scripts/shop_panel.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://viyd327ikdr8" path="res://Scenes/shop_item.tscn" id="2"]
+[ext_resource type="Texture2D" uid="uid://fjl8wmcywffb" path="res://Assets/Panels/panel2.png" id="4_gdsb6"]
+
+[sub_resource type="StyleBoxFlat" id="disabled"]
+bg_color = Color(0.5059, 0.6235, 0.1098, 0.3)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 4
+border_color = Color(0.5059, 0.6235, 0.1098, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxEmpty" id="empty"]
+
+[sub_resource type="StyleBoxFlat" id="normal"]
+bg_color = Color(0.9843, 0.9843, 0.9843, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 7
+border_color = Color(0.5059, 0.6235, 0.1098, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="pressed"]
+bg_color = Color(0.5059, 0.6235, 0.1098, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.0941, 0.0941, 0.0745, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="Gradient" id="knob_g"]
+colors = PackedColorArray(0.0941, 0.0941, 0.0745, 1, 0.0941, 0.0941, 0.0745, 1)
+
+[sub_resource type="GradientTexture2D" id="knob"]
+gradient = SubResource("knob_g")
+width = 20
+height = 36
+
+[sub_resource type="StyleBoxFlat" id="fill"]
+content_margin_top = 6.0
+content_margin_bottom = 6.0
+bg_color = Color(0.5059, 0.6235, 0.1098, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="track"]
+content_margin_top = 6.0
+content_margin_bottom = 6.0
+bg_color = Color(0.0941, 0.0941, 0.0745, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="panel"]
+bg_color = Color(0.9843, 0.9843, 0.9843, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.5059, 0.6235, 0.1098, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+
+[sub_resource type="StyleBoxFlat" id="row"]
+bg_color = Color(0.9843, 0.9843, 0.9843, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 4
+border_color = Color(0.5059, 0.6235, 0.1098, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="Theme" id="theme"]
+Button/colors/font_color = Color(0.0941, 0.0941, 0.0745, 1)
+Button/colors/font_disabled_color = Color(0.0941, 0.0941, 0.0745, 1)
+Button/colors/font_focus_color = Color(0.0941, 0.0941, 0.0745, 1)
+Button/colors/font_hover_color = Color(0.0941, 0.0941, 0.0745, 1)
+Button/colors/font_hover_pressed_color = Color(0.0941, 0.0941, 0.0745, 1)
+Button/colors/font_pressed_color = Color(0.0941, 0.0941, 0.0745, 1)
+Button/styles/disabled = SubResource("disabled")
+Button/styles/focus = SubResource("empty")
+Button/styles/hover = SubResource("normal")
+Button/styles/hover_pressed = SubResource("pressed")
+Button/styles/normal = SubResource("normal")
+Button/styles/pressed = SubResource("pressed")
+HSlider/icons/grabber = SubResource("knob")
+HSlider/icons/grabber_disabled = SubResource("knob")
+HSlider/icons/grabber_highlight = SubResource("knob")
+HSlider/styles/grabber_area = SubResource("fill")
+HSlider/styles/grabber_area_highlight = SubResource("fill")
+HSlider/styles/slider = SubResource("track")
+Label/colors/font_color = Color(0.0941, 0.0941, 0.0745, 1)
+Panel/styles/panel = SubResource("panel")
+PanelContainer/styles/panel = SubResource("row")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4tmxy"]
+texture = ExtResource("4_gdsb6")
+
+[sub_resource type="Gradient" id="line_g"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.93)
+colors = PackedColorArray(0.5059, 0.6235, 0.1098, 0, 0.5059, 0.6235, 0.1098, 0.18)
+
+[sub_resource type="GradientTexture2D" id="lines_v"]
+gradient = SubResource("line_g")
+width = 32
+height = 32
+
+[sub_resource type="GradientTexture2D" id="lines_h"]
+gradient = SubResource("line_g")
+width = 32
+height = 32
+fill_to = Vector2(0, 1)
+
+[node name="ShopPanel" type="Control" unique_id=254766683]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1")
+cosmetics_folder = "res://Cosmetics"
+item_scene = ExtResource("2")
+
+[node name="Screen" type="Panel" parent="." unique_id=372947555]
+layout_mode = 0
+offset_left = 79.0
+offset_top = 228.0
+offset_right = 639.0
+offset_bottom = 775.0
+theme = SubResource("theme")
+theme_override_styles/panel = SubResource("StyleBoxTexture_4tmxy")
+
+[node name="GridV" type="TextureRect" parent="Screen" unique_id=383819263]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("lines_v")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="GridH" type="TextureRect" parent="Screen" unique_id=1648396088]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("lines_h")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="Margin" type="MarginContainer" parent="Screen" unique_id=757201743]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="VBox" type="VBoxContainer" parent="Screen/Margin" unique_id=1335905965]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Header" type="HBoxContainer" parent="Screen/Margin/VBox" unique_id=1123118745]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="ShopTitle" type="Label" parent="Screen/Margin/VBox/Header" unique_id=609923542]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 32
+text = "Shop"
+
+[node name="ShopCoinsLabel" type="Label" parent="Screen/Margin/VBox/Header" unique_id=1331227268]
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "Coins: 0"
+
+[node name="CloseButton" type="Button" parent="Screen/Margin/VBox/Header" unique_id=643230242]
+custom_minimum_size = Vector2(56, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "X"
+
+[node name="Tabs" type="HBoxContainer" parent="Screen/Margin/VBox" unique_id=1712982063]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TabBlocks" type="Button" parent="Screen/Margin/VBox/Tabs" unique_id=1531022691]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 24
+text = "Blocks"
+
+[node name="TabBackgrounds" type="Button" parent="Screen/Margin/VBox/Tabs" unique_id=2006506383]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 24
+text = "Backgrounds"
+
+[node name="TabBoards" type="Button" parent="Screen/Margin/VBox/Tabs" unique_id=649876774]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 24
+text = "Boards"
+
+[node name="Scroll" type="ScrollContainer" parent="Screen/Margin/VBox" unique_id=1418129279]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="ItemList" type="VBoxContainer" parent="Screen/Margin/VBox/Scroll" unique_id=72843015]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8

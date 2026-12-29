@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CosmeticItem" format=3 uid="uid://b1e2aa427v0qq"]
+
+[ext_resource type="Texture2D" uid="uid://c07w23obrp4v7" path="res://Assets/Blocks/default.png" id="1_6eivj"]
+[ext_resource type="Script" uid="uid://bgh6n3c3ogsgx" path="res://Scripts/cosmetic_item.gd" id="1_k5rit"]
+
+[resource]
+script = ExtResource("1_k5rit")
+id = "Classic Blocks"
+display_name = "Classic Blocks"
+price = 0
+unlocked_by_default = true
+icon = ExtResource("1_6eivj")

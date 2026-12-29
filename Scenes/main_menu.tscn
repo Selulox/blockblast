@@ -1,0 +1,130 @@
+[gd_scene format=3 uid="uid://bplnmpgq0sbx4"]
+
+[ext_resource type="Script" uid="uid://dojsox71a2lnx" path="res://Scripts/main_menu.gd" id="1_28flt"]
+[ext_resource type="PackedScene" uid="uid://cm0p6arjuwc1c" path="res://Scenes/options.tscn" id="2_48xlc"]
+[ext_resource type="PackedScene" uid="uid://bs4f37tjni8ya" path="res://Scenes/shop_panel.tscn" id="3_1ehe0"]
+[ext_resource type="Texture2D" uid="uid://dap38avabytsf" path="res://Assets/Background/back2.png" id="4_yhxw7"]
+[ext_resource type="Texture2D" uid="uid://ctfhpkxfptrwv" path="res://Assets/UI/play.png" id="5_n45e2"]
+[ext_resource type="Texture2D" uid="uid://dhihkawxs1mij" path="res://Assets/Panels/boi.png" id="5_yhxw7"]
+[ext_resource type="Texture2D" uid="uid://c5ajl4vodiv0x" path="res://Assets/UI/settings.png" id="7_cp0ys"]
+[ext_resource type="Texture2D" uid="uid://c5w73ekfoxg8k" path="res://Assets/UI/spet.png" id="8_yhxw7"]
+
+[node name="MainMenu" type="Control" unique_id=857972291]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_28flt")
+options_scene = ExtResource("2_48xlc")
+shop_scene = ExtResource("3_1ehe0")
+
+[node name="Background" type="TextureRect" parent="." unique_id=870271699]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("4_yhxw7")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Çizim" type="Sprite2D" parent="." unique_id=1902003470]
+position = Vector2(358, 616)
+scale = Vector2(0.87052923, 0.92478603)
+texture = ExtResource("5_yhxw7")
+
+[node name="TitleLabel" type="Label" parent="." unique_id=1077154846]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 168.0
+offset_top = 151.0
+offset_right = 168.0
+offset_bottom = 291.0
+grow_horizontal = 2
+scale = Vector2(0.5335853, 0.5335853)
+theme_override_colors/font_color = Color(0.09411765, 0.09411765, 0.07450981, 1)
+theme_override_font_sizes/font_size = 96
+text = "BLOCK BLAST"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HighScoreLabel" type="Label" parent="." unique_id=1363425499]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 271.0
+offset_bottom = 331.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.09411765, 0.09411765, 0.07450981, 1)
+theme_override_font_sizes/font_size = 44
+text = "Best: 0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CoinsLabel" type="Label" parent="." unique_id=1696745644]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 331.0
+offset_bottom = 391.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.09411765, 0.09411765, 0.07450981, 1)
+theme_override_font_sizes/font_size = 44
+text = "Coins: 0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PlayButton" type="TextureButton" parent="." unique_id=575076647]
+layout_mode = 0
+offset_left = 222.99998
+offset_top = 470.99997
+offset_right = 723.0
+offset_bottom = 878.0
+scale = Vector2(0.66986096, 0.66986096)
+texture_normal = ExtResource("5_n45e2")
+
+[node name="OptionsButton" type="TextureButton" parent="." unique_id=1705457324]
+layout_mode = 0
+offset_left = 109.99999
+offset_top = 690.0
+offset_right = 282.0
+offset_bottom = 861.0
+scale = Vector2(0.44392234, 0.44392234)
+texture_normal = ExtResource("7_cp0ys")
+
+[node name="ShopButton" type="TextureButton" parent="." unique_id=1318349326]
+layout_mode = 0
+offset_left = 534.0
+offset_top = 684.00006
+offset_right = 777.0
+offset_bottom = 925.0001
+scale = Vector2(0.33281818, 0.33281818)
+texture_normal = ExtResource("8_yhxw7")
+
+[node name="ButtonColumn" type="VBoxContainer" parent="." unique_id=1128983833]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = 261.0
+offset_right = 250.0
+offset_bottom = 791.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 30
+
+[node name="QuitButton" type="Button" parent="ButtonColumn" unique_id=679778380]
+custom_minimum_size = Vector2(0, 110)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.09411765, 0.09411765, 0.07450981, 1)
+theme_override_font_sizes/font_size = 52
+text = "Quit"

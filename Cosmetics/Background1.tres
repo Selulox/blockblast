@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CosmeticItem" format=3 uid="uid://dcao3rk1qcwxr"]
+
+[ext_resource type="Texture2D" uid="uid://g1reujyxkhiq" path="res://Assets/Background/back1.png" id="1_45noh"]
+[ext_resource type="Texture2D" uid="uid://ccfuukai3fgea" path="res://Assets/Background/Logo/logo1.png" id="2_25cyu"]
+[ext_resource type="Script" uid="uid://bgh6n3c3ogsgx" path="res://Scripts/cosmetic_item.gd" id="4_qhhkt"]
+
+[resource]
+script = ExtResource("4_qhhkt")
+id = "Purple"
+display_name = "Purple"
+category = "background"
+icon = ExtResource("2_25cyu")
+background_texture = ExtResource("1_45noh")
+metadata/_custom_type_script = "uid://bgh6n3c3ogsgx"

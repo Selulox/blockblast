@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="CosmeticItem" format=3 uid="uid://bbnrgexwdnf57"]
+
+[ext_resource type="Script" uid="uid://bgh6n3c3ogsgx" path="res://Scripts/cosmetic_item.gd" id="1_c3cg6"]
+[ext_resource type="Texture2D" uid="uid://bw8go1wbqhxp4" path="res://Assets/Blocks/Glassy/Tetromino_block2_1.png" id="1_e4e64"]
+[ext_resource type="Texture2D" uid="uid://ybrm1ku4jmry" path="res://Assets/Blocks/Glassy/Tetromino_block2_3.png" id="2_pfkqb"]
+[ext_resource type="Texture2D" uid="uid://cnyiau13bfo4l" path="res://Assets/Blocks/Glassy/Tetromino_block2_4.png" id="3_datl4"]
+[ext_resource type="Texture2D" uid="uid://blq6uwq68sjhi" path="res://Assets/Blocks/Glassy/Tetromino_block2_5.png" id="4_dj4yy"]
+[ext_resource type="Texture2D" uid="uid://dv2bbwideqfsi" path="res://Assets/Blocks/Glassy/Tetromino_block2_6.png" id="5_vu5ri"]
+[ext_resource type="Texture2D" uid="uid://bdetpc0gbsuae" path="res://Assets/Blocks/Glassy/Tetromino_block2_7.png" id="6_bsn18"]
+
+[resource]
+script = ExtResource("1_c3cg6")
+id = "Glassy Block"
+display_name = "Glassy Block"
+icon = ExtResource("1_e4e64")
+block_textures = Array[Texture2D]([ExtResource("1_e4e64"), ExtResource("2_pfkqb"), ExtResource("3_datl4"), ExtResource("4_dj4yy"), ExtResource("5_vu5ri"), ExtResource("6_bsn18")])

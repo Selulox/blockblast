@@ -1,0 +1,139 @@
+[gd_scene format=3 uid="uid://dndwbhatr3hi7"]
+
+[ext_resource type="Script" uid="uid://h3u01a6fe14n" path="res://Scripts/game.gd" id="1_ebmjs"]
+[ext_resource type="PackedScene" uid="uid://cm0p6arjuwc1c" path="res://Scenes/options.tscn" id="2_qxrlw"]
+[ext_resource type="Texture2D" uid="uid://dap38avabytsf" path="res://Assets/Background/back2.png" id="3_3dryh"]
+[ext_resource type="Texture2D" uid="uid://dhihkawxs1mij" path="res://Assets/Panels/boi.png" id="4_i6g32"]
+[ext_resource type="PackedScene" uid="uid://b5lgicv5efwpt" path="res://Scenes/pause_menu.tscn" id="5_wowpa"]
+[ext_resource type="PackedScene" uid="uid://8e82a8g76uba" path="res://Scenes/game_over.tscn" id="6_i6g32"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1l0tm"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_i6g32"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_v158k"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_h4fw4"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ldgsr"]
+
+[node name="Game" type="Node2D" unique_id=769096289]
+script = ExtResource("1_ebmjs")
+main_menu_scene = "uid://bplnmpgq0sbx4"
+options_scene = ExtResource("2_qxrlw")
+
+[node name="Camera" type="Camera2D" parent="." unique_id=292566991]
+position = Vector2(360, 640)
+
+[node name="Background" type="Sprite2D" parent="." unique_id=954206843]
+position = Vector2(360, 640)
+texture = ExtResource("3_3dryh")
+
+[node name="Çizim" type="Sprite2D" parent="." unique_id=1430463996]
+position = Vector2(358, 616)
+scale = Vector2(0.87052923, 0.92478603)
+texture = ExtResource("4_i6g32")
+
+[node name="BoardFrame" type="Sprite2D" parent="." unique_id=94580535]
+position = Vector2(360, 506)
+
+[node name="Board" type="Marker2D" parent="." unique_id=1803820871]
+texture_filter = 1
+position = Vector2(104, 250)
+
+[node name="EmptyCells" type="Node2D" parent="Board" unique_id=1535953260]
+
+[node name="BlockCells" type="Node2D" parent="Board" unique_id=1858408850]
+
+[node name="Previews" type="Node2D" parent="Board" unique_id=1441662178]
+
+[node name="TraySlots" type="Node2D" parent="." unique_id=1852252628]
+texture_filter = 1
+position = Vector2(0, 11)
+
+[node name="Slot1" type="Marker2D" parent="TraySlots" unique_id=2137542708]
+position = Vector2(176, 960)
+
+[node name="Slot2" type="Marker2D" parent="TraySlots" unique_id=87094629]
+position = Vector2(360, 960)
+
+[node name="Slot3" type="Marker2D" parent="TraySlots" unique_id=593980325]
+position = Vector2(560, 960)
+
+[node name="Pieces" type="Node2D" parent="." unique_id=967184070]
+texture_filter = 1
+
+[node name="Effects" type="Node2D" parent="." unique_id=346258298]
+z_index = 20
+
+[node name="PopupTemplate" type="Label" parent="Effects" unique_id=1680464844]
+visible = false
+offset_right = 500.0
+offset_bottom = 120.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.6)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 56
+text = "+10"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=226335771]
+
+[node name="HighScoreLabel" type="Label" parent="UI" unique_id=882182891]
+offset_left = 86.0
+offset_top = 164.0
+offset_right = 386.0
+offset_bottom = 224.0
+theme_override_colors/font_color = Color(0.09411765, 0.09411765, 0.07450981, 1)
+theme_override_font_sizes/font_size = 24
+text = "Best: 0"
+vertical_alignment = 1
+
+[node name="CoinsLabel" type="Label" parent="UI" unique_id=138085312]
+offset_left = 360.0
+offset_top = 73.0
+offset_right = 610.0
+offset_bottom = 133.0
+theme_override_colors/font_color = Color(0.09411765, 0.09411765, 0.07450981, 1)
+theme_override_font_sizes/font_size = 36
+text = "Coins: 0"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="PauseButton" type="Button" parent="UI" unique_id=448375440]
+offset_left = 317.0
+offset_top = 1086.0
+offset_right = 397.0
+offset_bottom = 1166.0
+scale = Vector2(1, 0.7599902)
+focus_mode = 0
+theme_override_font_sizes/font_size = 36
+theme_override_styles/normal = SubResource("StyleBoxEmpty_1l0tm")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_i6g32")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_v158k")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_h4fw4")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_ldgsr")
+
+[node name="ScoreLabel" type="Label" parent="UI" unique_id=1391607655]
+offset_left = 3.0
+offset_top = 104.0
+offset_right = 303.0
+offset_bottom = 164.0
+theme_override_colors/font_color = Color(0.09411765, 0.09411765, 0.07450981, 1)
+theme_override_font_sizes/font_size = 40
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label" type="Label" parent="UI" unique_id=2003851020]
+offset_left = 122.0
+offset_top = 84.0
+offset_right = 184.0
+offset_bottom = 115.0
+theme_override_colors/font_color = Color(0.09411765, 0.09411765, 0.07450981, 1)
+theme_override_font_sizes/font_size = 30
+text = "SCORE"
+
+[node name="PauseScreen" parent="UI" unique_id=1799162904 instance=ExtResource("5_wowpa")]
+
+[node name="GameOverScreen" parent="UI" unique_id=390653765 instance=ExtResource("6_i6g32")]

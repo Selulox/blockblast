@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="CosmeticItem" format=3 uid="uid://cey8gvdmhfto7"]
+
+[ext_resource type="Script" uid="uid://bgh6n3c3ogsgx" path="res://Scripts/cosmetic_item.gd" id="1_ag7lm"]
+[ext_resource type="Texture2D" uid="uid://dap38avabytsf" path="res://Assets/Background/back2.png" id="1_imobk"]
+[ext_resource type="Texture2D" uid="uid://b503cr3uidfwh" path="res://Assets/Background/Logo/logo2.png" id="2_27r0m"]
+
+[resource]
+script = ExtResource("1_ag7lm")
+id = "Classic"
+display_name = "Classic"
+category = "background"
+unlocked_by_default = true
+icon = ExtResource("2_27r0m")
+background_texture = ExtResource("1_imobk")
+metadata/_custom_type_script = "uid://bgh6n3c3ogsgx"

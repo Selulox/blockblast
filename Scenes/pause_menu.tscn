@@ -1,0 +1,213 @@
+[gd_scene format=3 uid="uid://b5lgicv5efwpt"]
+
+[ext_resource type="Texture2D" uid="uid://d1udlajkvy5k5" path="res://Assets/Panels/panelik.png" id="1_emv3i"]
+
+[sub_resource type="StyleBoxEmpty" id="empty"]
+
+[sub_resource type="StyleBoxFlat" id="normal"]
+bg_color = Color(0.9843, 0.9843, 0.9843, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 7
+border_color = Color(0.5059, 0.6235, 0.1098, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="pressed"]
+bg_color = Color(0.5059, 0.6235, 0.1098, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.0941, 0.0941, 0.0745, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="Gradient" id="knob_g"]
+colors = PackedColorArray(0.0941, 0.0941, 0.0745, 1, 0.0941, 0.0941, 0.0745, 1)
+
+[sub_resource type="GradientTexture2D" id="knob"]
+gradient = SubResource("knob_g")
+width = 20
+height = 36
+
+[sub_resource type="StyleBoxFlat" id="fill"]
+content_margin_top = 6.0
+content_margin_bottom = 6.0
+bg_color = Color(0.5059, 0.6235, 0.1098, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="track"]
+content_margin_top = 6.0
+content_margin_bottom = 6.0
+bg_color = Color(0.0941, 0.0941, 0.0745, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="panel"]
+bg_color = Color(0.9843, 0.9843, 0.9843, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.5059, 0.6235, 0.1098, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+
+[sub_resource type="Theme" id="theme"]
+Button/colors/font_color = Color(0.0941, 0.0941, 0.0745, 1)
+Button/colors/font_focus_color = Color(0.0941, 0.0941, 0.0745, 1)
+Button/colors/font_hover_color = Color(0.0941, 0.0941, 0.0745, 1)
+Button/colors/font_hover_pressed_color = Color(0.0941, 0.0941, 0.0745, 1)
+Button/colors/font_pressed_color = Color(0.0941, 0.0941, 0.0745, 1)
+Button/styles/focus = SubResource("empty")
+Button/styles/hover = SubResource("normal")
+Button/styles/hover_pressed = SubResource("pressed")
+Button/styles/normal = SubResource("normal")
+Button/styles/pressed = SubResource("pressed")
+HSlider/icons/grabber = SubResource("knob")
+HSlider/icons/grabber_disabled = SubResource("knob")
+HSlider/icons/grabber_highlight = SubResource("knob")
+HSlider/styles/grabber_area = SubResource("fill")
+HSlider/styles/grabber_area_highlight = SubResource("fill")
+HSlider/styles/slider = SubResource("track")
+Label/colors/font_color = Color(0.0941, 0.0941, 0.0745, 1)
+Panel/styles/panel = SubResource("panel")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5rb0g"]
+texture = ExtResource("1_emv3i")
+
+[sub_resource type="Gradient" id="line_g"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.93)
+colors = PackedColorArray(0.5059, 0.6235, 0.1098, 0, 0.5059, 0.6235, 0.1098, 0.18)
+
+[sub_resource type="GradientTexture2D" id="lines_v"]
+gradient = SubResource("line_g")
+width = 32
+height = 32
+
+[sub_resource type="GradientTexture2D" id="lines_h"]
+gradient = SubResource("line_g")
+width = 32
+height = 32
+fill_to = Vector2(0, 1)
+
+[node name="PauseScreen" type="Control" unique_id=852989613]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Screen" type="Panel" parent="." unique_id=1371024046]
+layout_mode = 0
+offset_left = 78.0
+offset_top = 806.0
+offset_right = 641.0
+offset_bottom = 1129.0
+theme = SubResource("theme")
+theme_override_styles/panel = SubResource("StyleBoxTexture_5rb0g")
+
+[node name="GridV" type="TextureRect" parent="Screen" unique_id=1327591991]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("lines_v")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="GridH" type="TextureRect" parent="Screen" unique_id=1962615947]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("lines_h")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="Margin" type="MarginContainer" parent="Screen" unique_id=539783458]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="VBox" type="VBoxContainer" parent="Screen/Margin" unique_id=635764847]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="PauseTitle" type="Label" parent="Screen/Margin/VBox" unique_id=2003626164]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Paused"
+horizontal_alignment = 1
+
+[node name="ResumeButton" type="Button" parent="Screen/Margin/VBox" unique_id=181918749]
+custom_minimum_size = Vector2(0, 84)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 30
+text = "Resume"
+
+[node name="MiddleRow" type="HBoxContainer" parent="Screen/Margin/VBox" unique_id=267039335]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="PauseRestartButton" type="Button" parent="Screen/Margin/VBox/MiddleRow" unique_id=779738189]
+custom_minimum_size = Vector2(0, 72)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+theme_override_font_sizes/font_size = 30
+text = "Restart"
+
+[node name="PauseOptionsButton" type="Button" parent="Screen/Margin/VBox/MiddleRow" unique_id=653794583]
+custom_minimum_size = Vector2(0, 72)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+theme_override_font_sizes/font_size = 30
+text = "Settings"
+
+[node name="PauseQuitButton" type="Button" parent="Screen/Margin/VBox" unique_id=1421826749]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 30
+text = "Main Menu"

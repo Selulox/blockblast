@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="CosmeticItem" format=3 uid="uid://cmdmjpco0mu8p"]
+
+[ext_resource type="Texture2D" uid="uid://dgsxj608g76ut" path="res://Assets/Blocks/Pixalated/Tetromino_block1_1.png" id="1_gnjpa"]
+[ext_resource type="Texture2D" uid="uid://chrjq7y4fvbip" path="res://Assets/Blocks/Pixalated/Tetromino_block1_2.png" id="2_kl705"]
+[ext_resource type="Texture2D" uid="uid://cmv073gtnsqsx" path="res://Assets/Blocks/Pixalated/Tetromino_block1_3.png" id="3_ce8uj"]
+[ext_resource type="Texture2D" uid="uid://pocyoen4rhfr" path="res://Assets/Blocks/Pixalated/Tetromino_block1_4.png" id="4_mfick"]
+[ext_resource type="Texture2D" uid="uid://k50nej35x5ng" path="res://Assets/Blocks/Pixalated/Tetromino_block1_5.png" id="5_r3sk1"]
+[ext_resource type="Texture2D" uid="uid://cqary0r8nkun5" path="res://Assets/Blocks/Pixalated/Tetromino_block1_6.png" id="6_j2bmf"]
+[ext_resource type="Texture2D" uid="uid://b758q4jq7l078" path="res://Assets/Blocks/Pixalated/Tetromino_block1_7.png" id="7_5ci07"]
+[ext_resource type="Script" uid="uid://bgh6n3c3ogsgx" path="res://Scripts/cosmetic_item.gd" id="8_tss3h"]
+
+[resource]
+script = ExtResource("8_tss3h")
+id = "Pixalated Blocks"
+display_name = "Pixalated Blocks"
+icon = ExtResource("7_5ci07")
+block_textures = Array[Texture2D]([ExtResource("1_gnjpa"), ExtResource("2_kl705"), ExtResource("3_ce8uj"), ExtResource("4_mfick"), ExtResource("5_r3sk1"), ExtResource("6_j2bmf"), ExtResource("7_5ci07")])
+metadata/_custom_type_script = "uid://bgh6n3c3ogsgx"
