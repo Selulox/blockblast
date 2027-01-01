@@ -3,9 +3,50 @@
 [ext_resource type="Script" uid="uid://h3u01a6fe14n" path="res://Scripts/game.gd" id="1_ebmjs"]
 [ext_resource type="PackedScene" uid="uid://cm0p6arjuwc1c" path="res://Scenes/options.tscn" id="2_qxrlw"]
 [ext_resource type="Texture2D" uid="uid://dap38avabytsf" path="res://Assets/Background/back2.png" id="3_3dryh"]
+[ext_resource type="Shader" uid="uid://bocgll6v8q0ym" path="res://Scripts/screen_fx.gdshader" id="3_ldgsr"]
 [ext_resource type="Texture2D" uid="uid://dhihkawxs1mij" path="res://Assets/Panels/boi.png" id="4_i6g32"]
+[ext_resource type="Texture2D" uid="uid://dr75l11j0he0u" path="res://Assets/face/face3.png" id="5_h4fw4"]
 [ext_resource type="PackedScene" uid="uid://b5lgicv5efwpt" path="res://Scenes/pause_menu.tscn" id="5_wowpa"]
 [ext_resource type="PackedScene" uid="uid://8e82a8g76uba" path="res://Scenes/game_over.tscn" id="6_i6g32"]
+[ext_resource type="Texture2D" uid="uid://d1dpme0cskkua" path="res://Assets/face/face1.png" id="6_ldgsr"]
+[ext_resource type="Texture2D" uid="uid://bh2a70n5m6fo8" path="res://Assets/face/face2.png" id="7_o5yvi"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_etkin"]
+shader = ExtResource("3_ldgsr")
+shader_parameter/screen_color = Color(0.62, 0.769, 0.106, 1)
+shader_parameter/tolerance = 1.045
+shader_parameter/tile_size = 72.555
+shader_parameter/scroll_speed = Vector2(14, 10)
+shader_parameter/pattern_strength = 0.04
+shader_parameter/shine_strength = 0.07
+shader_parameter/shine_every = 7.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_5rb0g"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_h4fw4")
+}],
+"loop": 1,
+"name": &"combo",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_ldgsr")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_o5yvi")
+}],
+"loop": 1,
+"name": &"smug",
+"speed": 5.0
+}]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1l0tm"]
 
@@ -26,6 +67,7 @@ options_scene = ExtResource("2_qxrlw")
 position = Vector2(360, 640)
 
 [node name="Background" type="Sprite2D" parent="." unique_id=954206843]
+material = SubResource("ShaderMaterial_etkin")
 position = Vector2(360, 640)
 texture = ExtResource("3_3dryh")
 
@@ -33,6 +75,12 @@ texture = ExtResource("3_3dryh")
 position = Vector2(358, 616)
 scale = Vector2(0.87052923, 0.92478603)
 texture = ExtResource("4_i6g32")
+
+[node name="Face" type="AnimatedSprite2D" parent="." unique_id=245068473]
+position = Vector2(352.99997, 136)
+scale = Vector2(0.3366667, 0.3366667)
+sprite_frames = SubResource("SpriteFrames_5rb0g")
+animation = &"smug"
 
 [node name="BoardFrame" type="Sprite2D" parent="." unique_id=94580535]
 position = Vector2(360, 506)
@@ -137,3 +185,4 @@ text = "SCORE"
 [node name="PauseScreen" parent="UI" unique_id=1799162904 instance=ExtResource("5_wowpa")]
 
 [node name="GameOverScreen" parent="UI" unique_id=390653765 instance=ExtResource("6_i6g32")]
+visible = false

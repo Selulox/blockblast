@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://dwo43v8t8nqdj"]
+
+[ext_resource type="Script" uid="uid://b034bxng8s6pr" path="res://Scripts/splash.gd" id="1_i8nxx"]
+[ext_resource type="Texture2D" uid="uid://bh2a70n5m6fo8" path="res://Assets/face/face2.png" id="2_t3al1"]
+
+[node name="Splash" type="Control" unique_id=496646101]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_i8nxx")
+next_scene = "uid://bplnmpgq0sbx4"
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=986598250]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.5058824, 0.62352943, 0.10980392, 1)
+
+[node name="Logo" type="TextureRect" parent="." unique_id=515044072]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Face2" type="Sprite2D" parent="." unique_id=258304432]
+position = Vector2(356, 620)
+texture = ExtResource("2_t3al1")
+
+[node name="Label" type="Label" parent="." unique_id=887914271]
+layout_mode = 0
+offset_left = 276.0
+offset_top = 770.0
+offset_right = 479.0
+offset_bottom = 823.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 52
+text = "Block Blast"

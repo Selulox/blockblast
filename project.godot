@@ -11,10 +11,11 @@ config_version=5
 [application]
 
 config/name="Block Blast"
-run/main_scene="uid://bplnmpgq0sbx4"
+run/main_scene="uid://dwo43v8t8nqdj"
 config/quit_on_go_back=false
 config/features=PackedStringArray("4.7", "Forward Plus")
-config/icon="res://icon.svg"
+boot_splash/show_image=false
+config/icon="uid://df85qr48s3p88"
 
 [autoload]
 

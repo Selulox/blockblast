@@ -9,12 +9,21 @@ const VARIED_SOUNDS := ["place", "clear"]
 @export var pitch_variation := 0.06
 @export var volume_variation_db := 1.5
 @export var voices := 8
+@export var menu_music: AudioStream
+@export var game_music: AudioStream
+## Seconds the two tracks overlap when switching.
+@export var music_fade := 1.5
 
 var _music: AudioStreamPlayer
 var _variants := {}
 var _last_index := {}
 var _pool: Array[AudioStreamPlayer] = []
 var _next_voice := 0
+var _jingle: AudioStreamPlayer
+
+var _music_spare: AudioStreamPlayer
+var _music_volume := 1.0
+var _fade: Tween
 
 func _ready() -> void:
 	_ensure_bus(MUSIC_BUS)
@@ -22,8 +31,11 @@ func _ready() -> void:
 
 	_music = find_child("Music", true, false) as AudioStreamPlayer
 	if _music:
-		_music.bus = MUSIC_BUS
-		_music.finished.connect(_music.play)  
+		_music_volume = _music.volume_linear
+		_music_spare = AudioStreamPlayer.new()
+		_music_spare.bus = MUSIC_BUS
+		_music_spare.finished.connect(_music_spare.play)
+		add_child(_music_spare)
 
 	var sfx_root := find_child("Sfx", true, false)
 	if sfx_root:
@@ -44,7 +56,10 @@ func _ready() -> void:
 	if OS.is_debug_build():
 		_print_summary()
 
-	play_music()
+	_jingle = AudioStreamPlayer.new()
+	_jingle.bus = SFX_BUS
+	_jingle.finished.connect(stop_game_over)
+	add_child(_jingle)
 
 func _enter_tree() -> void:
 	get_tree().node_added.connect(_on_node_added)
@@ -160,3 +175,40 @@ func _set_bus(bus_name: String, volume: float, muted: bool) -> void:
 		return
 	AudioServer.set_bus_mute(i, muted or volume <= 0.0)
 	AudioServer.set_bus_volume_db(i, linear_to_db(maxf(volume, 0.0001)))
+	
+func play_game_over() -> void:
+	var list: Array = _variants.get("gameover", [])
+	if list.is_empty():
+		return
+	_music.stream_paused = true
+	_jingle.stream = list.pick_random()
+	_jingle.play()
+
+func play_menu_music() -> void:
+	_crossfade(menu_music)
+
+func play_game_music() -> void:
+	_crossfade(game_music)
+
+func _crossfade(track: AudioStream) -> void:
+	if _music == null or track == null:
+		return
+	if _music.stream == track and _music.playing:
+		return
+	if _fade:
+		_fade.kill()
+	var old := _music
+	_music = _music_spare
+	_music_spare = old
+	_music.stream = track
+	_music.stream_paused = false
+	_music.volume_linear = 0.0
+	_music.play()
+	_fade = create_tween().set_parallel()
+	_fade.tween_property(_music, "volume_linear", _music_volume, music_fade)
+	_fade.tween_property(old, "volume_linear", 0.0, music_fade)
+	_fade.chain().tween_callback(old.stop)
+
+func stop_game_over() -> void:
+	_jingle.stop()
+	_music.stream_paused = false

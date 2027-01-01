@@ -74,6 +74,7 @@ const SHAPES: Array = [
 @export var coins_prefix := "Coins: "
 @export var result_score_prefix := "Score: "
 @export var coins_earned_format := "+%d coins"
+@export var face_time := 1.5
 
 #Scene nodes
 var _missing: Array[String] = []
@@ -106,7 +107,9 @@ var _missing: Array[String] = []
 @onready var game_over_menu_button: BaseButton = _find("GameOverMenuButton")
 @onready var background: Sprite2D = find_child("Background", true, false) as Sprite2D
 @onready var board_frame: Sprite2D = find_child("BoardFrame", true, false) as Sprite2D
+@onready var face: AnimatedSprite2D = find_child("Face", true, false) as AnimatedSprite2D
 
+var _face_tween: Tween
 var grid: Array = [] # grid[y][x] = color index or -1
 var cell_sprites: Array = []  # cell_sprites[y][x] = Sprite2D 
 var ghosts: Array[Sprite2D] = []
@@ -177,7 +180,7 @@ func _ready() -> void:
 	SaveData.coins_changed.connect(func(_v: int): _refresh_hud())
 	SaveData.high_score_changed.connect(func(_v: int): _refresh_hud())
 
-	AudioManager.play_music()
+	AudioManager.play_game_music()
 	_apply_equipped_cosmetics()
 	_build_board()
 	_restart()
@@ -275,6 +278,8 @@ func _build_board() -> void:
 		highlights.append(h)
 
 func _restart() -> void:
+	AudioManager.stop_game_over()
+	_show_face(&"default")
 	game_over = false
 	is_paused = false
 	_result_submitted = false
@@ -553,6 +558,7 @@ func _clear_lines(anchor: Vector2i) -> void:
 	var gained := lines * lines * 10 + combo * 10
 	score += gained
 	# The clear sound gets higher with every combo step (max 8 steps).
+	_show_face(&"combo" if lines >= 3 else &"smug")
 	AudioManager.play_sfx(&"clear", 1.0 + minf(float(combo - 1), 8.0) * combo_pitch_step)
 
 	var center := Vector2.ZERO
@@ -609,7 +615,7 @@ func _end_game() -> void:
 	t.tween_property(game_over_panel, "scale", Vector2.ONE, 0.4) \
 		.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	_shake(shake_max * 0.5)
-	AudioManager.play_sfx(&"gameover")
+	AudioManager.play_game_over()
 	_refresh_hud()
 
 func _refresh_hud() -> void:
@@ -784,3 +790,17 @@ func _notification(what: int) -> void:
 			_set_paused(not is_paused)
 	elif what == NOTIFICATION_APPLICATION_PAUSED and not game_over:
 		_set_paused(true)
+
+func _show_face(anim: StringName) -> void:
+	if face == null:
+		return
+	if _face_tween:
+		_face_tween.kill()
+	face.play(anim)
+	if anim != &"default":
+		_face_tween = create_tween()
+		_face_tween.tween_interval(face_time)
+		_face_tween.tween_callback(face.play.bind(&"default"))
+
+func _exit_tree() -> void:
+	AudioManager.stop_game_over()

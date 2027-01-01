@@ -1,16 +1,21 @@
 [gd_scene format=3 uid="uid://dilgsb57ams3j"]
 
 [ext_resource type="Script" uid="uid://b04mjnfu3g86f" path="res://Scripts/audio_manager.gd" id="1_l04ps"]
+[ext_resource type="AudioStream" uid="uid://dlorowlh3hb68" path="res://Sound/start.wav" id="2_4thc6"]
 [ext_resource type="AudioStream" uid="uid://bwev78glwo6ee" path="res://Sound/finger_click.wav" id="2_pess6"]
 [ext_resource type="AudioStream" uid="uid://cbucj4xd5p84j" path="res://Sound/cancel.wav" id="3_fqpxi"]
+[ext_resource type="AudioStream" uid="uid://ipssfh3pnniw" path="res://Sound/town.wav" id="3_k46ri"]
 [ext_resource type="AudioStream" uid="uid://gsk1rog6ecof" path="res://Sound/grand_piano_defeated.wav" id="4_4thc6"]
 [ext_resource type="AudioStream" uid="uid://da1b6i3tbtjta" path="res://Sound/controller_button_press.wav" id="5_fqpxi"]
 
 [node name="AudioManager" type="Node" unique_id=839216481]
 script = ExtResource("1_l04ps")
 pitch_variation = 0.35
+menu_music = ExtResource("2_4thc6")
+game_music = ExtResource("3_k46ri")
 
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=1393073909]
+stream = ExtResource("2_4thc6")
 
 [node name="Sfx" type="Node" parent="." unique_id=15202855]
 

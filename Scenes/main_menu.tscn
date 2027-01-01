@@ -3,11 +3,52 @@
 [ext_resource type="Script" uid="uid://dojsox71a2lnx" path="res://Scripts/main_menu.gd" id="1_28flt"]
 [ext_resource type="PackedScene" uid="uid://cm0p6arjuwc1c" path="res://Scenes/options.tscn" id="2_48xlc"]
 [ext_resource type="PackedScene" uid="uid://bs4f37tjni8ya" path="res://Scenes/shop_panel.tscn" id="3_1ehe0"]
+[ext_resource type="Shader" uid="uid://bocgll6v8q0ym" path="res://Scripts/screen_fx.gdshader" id="4_trj04"]
 [ext_resource type="Texture2D" uid="uid://dap38avabytsf" path="res://Assets/Background/back2.png" id="4_yhxw7"]
 [ext_resource type="Texture2D" uid="uid://ctfhpkxfptrwv" path="res://Assets/UI/play.png" id="5_n45e2"]
 [ext_resource type="Texture2D" uid="uid://dhihkawxs1mij" path="res://Assets/Panels/boi.png" id="5_yhxw7"]
 [ext_resource type="Texture2D" uid="uid://c5ajl4vodiv0x" path="res://Assets/UI/settings.png" id="7_cp0ys"]
 [ext_resource type="Texture2D" uid="uid://c5w73ekfoxg8k" path="res://Assets/UI/spet.png" id="8_yhxw7"]
+[ext_resource type="Texture2D" uid="uid://dr75l11j0he0u" path="res://Assets/face/face3.png" id="10_t1dhk"]
+[ext_resource type="Texture2D" uid="uid://d1dpme0cskkua" path="res://Assets/face/face1.png" id="11_5egv6"]
+[ext_resource type="Texture2D" uid="uid://bh2a70n5m6fo8" path="res://Assets/face/face2.png" id="12_vtepg"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_o5yvi"]
+resource_local_to_scene = true
+shader = ExtResource("4_trj04")
+shader_parameter/speed = Vector2(0.02, 0.01)
+shader_parameter/mirror = true
+shader_parameter/inside_screens = false
+shader_parameter/screen_color = Color(0.62, 0.769, 0.106, 1)
+shader_parameter/tolerance = 0.67
+shader_parameter/opacity = 0.35
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8dnnj"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_t1dhk")
+}],
+"loop": 1,
+"name": &"combo",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("11_5egv6")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("12_vtepg")
+}],
+"loop": 1,
+"name": &"smug",
+"speed": 5.0
+}]
 
 [node name="MainMenu" type="Control" unique_id=857972291]
 layout_mode = 3
@@ -21,6 +62,7 @@ options_scene = ExtResource("2_48xlc")
 shop_scene = ExtResource("3_1ehe0")
 
 [node name="Background" type="TextureRect" parent="." unique_id=870271699]
+material = SubResource("ShaderMaterial_o5yvi")
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -37,19 +79,26 @@ position = Vector2(358, 616)
 scale = Vector2(0.87052923, 0.92478603)
 texture = ExtResource("5_yhxw7")
 
+[node name="Face" type="AnimatedSprite2D" parent="." unique_id=2093245075]
+position = Vector2(352.99997, 136)
+scale = Vector2(0.3366667, 0.3366667)
+sprite_frames = SubResource("SpriteFrames_8dnnj")
+animation = &"smug"
+
 [node name="TitleLabel" type="Label" parent="." unique_id=1077154846]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
-offset_left = 168.0
-offset_top = 151.0
-offset_right = 168.0
-offset_bottom = 291.0
+offset_left = 26.0
+offset_top = 86.0
+offset_right = 26.0
+offset_bottom = 347.0
 grow_horizontal = 2
-scale = Vector2(0.5335853, 0.5335853)
+scale = Vector2(0.4276758, 0.4276758)
 theme_override_colors/font_color = Color(0.09411765, 0.09411765, 0.07450981, 1)
-theme_override_font_sizes/font_size = 96
-text = "BLOCK BLAST"
+theme_override_font_sizes/font_size = 128
+text = "BLOCK 
+BLAST"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -57,8 +106,10 @@ vertical_alignment = 1
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
-offset_top = 271.0
-offset_bottom = 331.0
+offset_left = 186.0
+offset_top = 79.0
+offset_right = 186.0
+offset_bottom = 139.0
 grow_horizontal = 2
 theme_override_colors/font_color = Color(0.09411765, 0.09411765, 0.07450981, 1)
 theme_override_font_sizes/font_size = 44
@@ -70,8 +121,10 @@ vertical_alignment = 1
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
-offset_top = 331.0
-offset_bottom = 391.0
+offset_left = 186.0
+offset_top = 139.0
+offset_right = 186.0
+offset_bottom = 199.0
 grow_horizontal = 2
 theme_override_colors/font_color = Color(0.09411765, 0.09411765, 0.07450981, 1)
 theme_override_font_sizes/font_size = 44
@@ -81,28 +134,28 @@ vertical_alignment = 1
 
 [node name="PlayButton" type="TextureButton" parent="." unique_id=575076647]
 layout_mode = 0
-offset_left = 222.99998
-offset_top = 470.99997
-offset_right = 723.0
-offset_bottom = 878.0
+offset_left = 219.99997
+offset_top = 435.99997
+offset_right = 720.0
+offset_bottom = 843.0
 scale = Vector2(0.66986096, 0.66986096)
 texture_normal = ExtResource("5_n45e2")
 
 [node name="OptionsButton" type="TextureButton" parent="." unique_id=1705457324]
 layout_mode = 0
 offset_left = 109.99999
-offset_top = 690.0
+offset_top = 243.0
 offset_right = 282.0
-offset_bottom = 861.0
+offset_bottom = 414.0
 scale = Vector2(0.44392234, 0.44392234)
 texture_normal = ExtResource("7_cp0ys")
 
 [node name="ShopButton" type="TextureButton" parent="." unique_id=1318349326]
 layout_mode = 0
-offset_left = 534.0
-offset_top = 684.00006
-offset_right = 777.0
-offset_bottom = 925.0001
+offset_left = 531.0
+offset_top = 243.00002
+offset_right = 774.0
+offset_bottom = 484.00006
 scale = Vector2(0.33281818, 0.33281818)
 texture_normal = ExtResource("8_yhxw7")
 

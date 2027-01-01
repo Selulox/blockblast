@@ -25,7 +25,7 @@ func _find(node_name: String) -> Node:
 	return n
 
 func _ready() -> void:
-	AudioManager.play_music()
+	AudioManager.play_menu_music()
 	play_button.pressed.connect(_on_play)
 	options_button.pressed.connect(_on_options)
 	quit_button.pressed.connect(func(): get_tree().quit())
